@@ -1,0 +1,56 @@
+.VPHome {
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #746DC1 40%,
+    #228CC2
+  );
+  --vp-home-hero-image-background-image: linear-gradient(
+    50deg,
+    #07ABFC50 50%,
+    #7367FC50 50%
+  );
+  --vp-home-hero-image-filter: blur(60px);
+}
+
+.dark .VPHome {
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #7D76CC 40%,
+    #41D1FF
+  );
+}
+
+.VPHome .text {
+  font-size: 32px;
+}
+
+.VPHome .image-container .image-src {
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 6px var(--vp-c-bg), 0 18px 50px -20px rgba(0, 0, 0, 0.45);
+}
+
+.VPNavBarTitle .VPImage {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (min-width: 960px) {
+  .VPHome .image-container .image-src {
+    max-width: 220px;
+    max-height: 220px;
+  }
+}
+
+.VPFeatures .items .item {
+  transition: transform 0.3s;
+}
+
+.VPFeatures .items .item:hover {
+  transform: translateY(-5px);
+}
+
+.VPSocialLinks.VPNavBarSocialLinks.social-links {
+  margin-right: 0;
+}
