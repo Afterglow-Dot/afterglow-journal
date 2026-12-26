@@ -1,4 +1,4 @@
-import {readdirSync, readFileSync} from 'node:fs'
+import {existsSync, readdirSync, readFileSync} from 'node:fs'
 import {join, relative} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import type {DefaultTheme} from 'vitepress'
@@ -11,6 +11,7 @@ interface SidebarPost {
 
 const docsRoot = fileURLToPath(new URL('../../', import.meta.url))
 const blogRoot = fileURLToPath(new URL('../../blog', import.meta.url))
+const notesRoot = fileURLToPath(new URL('../../notes', import.meta.url))
 
 function readFrontmatterValue(frontmatter: string, key: string): string {
   const match = frontmatter.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'))
@@ -55,6 +56,63 @@ for (const post of posts) {
 
 const years = [...postsByYear.keys()].sort((a, b) => b.localeCompare(a))
 
+// ---------------------------------------------------------------------------
+// Notes 知识库侧边栏：自动扫描 docs/notes/ 下的子文件夹
+// 约定：一个子文件夹 = 一本手册；子文件夹里的 index.md 是手册首页，
+// 其余 .md 按文件名排序；每篇的标题取正文第一个 "# xxx" 一级标题。
+// 新增手册只需要在 docs/notes/ 下新建文件夹并放 index.md，不用改这里。
+// ---------------------------------------------------------------------------
+
+function readFirstHeading(filePath: string): string {
+  const content = readFileSync(filePath, 'utf8')
+  const match = content.match(/^#\s+(.+)$/m)
+  return match ? match[1].trim() : ''
+}
+
+function toNoteLink(filePath: string): string {
+  const link = `/${relative(docsRoot, filePath).replace(/\\/g, '/').replace(/\.md$/, '')}`
+  // index.md 的地址是目录本身，例如 /notes/git/index -> /notes/git/
+  return link.endsWith('/index') ? link.slice(0, -'index'.length) : link
+}
+
+function collectNotesSidebar(): DefaultTheme.SidebarItem[] {
+  if (!existsSync(notesRoot)) {
+    return []
+  }
+  const groups = readdirSync(notesRoot, {withFileTypes: true})
+    .filter((entry) => entry.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((entry) => {
+      const dirPath = join(notesRoot, entry.name)
+      const indexPath = join(dirPath, 'index.md')
+      const groupTitle = (existsSync(indexPath) && readFirstHeading(indexPath)) || entry.name
+      const items = readdirSync(dirPath)
+        .filter((name) => name.endsWith('.md') && name !== 'index.md')
+        .sort((a, b) => a.localeCompare(b))
+        .map((name) => {
+          const filePath = join(dirPath, name)
+          return {
+            text: readFirstHeading(filePath) || name.replace(/\.md$/, ''),
+            link: toNoteLink(filePath)
+          }
+        })
+      return {
+        text: groupTitle,
+        collapsed: false,
+        items: existsSync(indexPath)
+          ? [{text: '手册首页', link: toNoteLink(indexPath)}, ...items]
+          : items
+      }
+    })
+  return [
+    {
+      text: '全部笔记',
+      link: '/notes/'
+    },
+    ...groups
+  ]
+}
+
 export const sidebar: DefaultTheme.Config['sidebar'] = {
   '/blog/': [
     {
@@ -74,5 +132,6 @@ export const sidebar: DefaultTheme.Config['sidebar'] = {
           }))
       }
     })
-  ]
+  ],
+  '/notes/': collectNotesSidebar()
 }
