@@ -1,6 +1,6 @@
 ---
 title: Blog
-description: 记录研究生的学习、科研和生活，分享读书笔记、代码实践和日常思考。
+description: 记录代码实践和工具用法，整理技术文档和项目复盘。
 aside: false
 ---
 

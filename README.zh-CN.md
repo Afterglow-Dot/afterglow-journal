@@ -3,10 +3,10 @@
 [English](README.md) | 简体中文
 
 这是我的个人博客仓库，基于 [VitePress](https://vitepress.dev) 搭建。  
-网站用于记录研究生期间的学习、科研和生活，也会分享读书笔记、代码实践和日常思考。
+网站用于记录代码实践和工具用法，也整理学习笔记和项目复盘。
 
 - 🌐 网站地址：<https://afterglow-dot.github.io/afterglow-journal/>
-- 📝 定位：研究生在读，通信工程，记录学习与生活。
+- 📝 定位：研究生在读，通信工程，记录技术实践与学习笔记。
 
 ---
 
@@ -19,9 +19,8 @@
 | `docs/.vitepress/configs/` | 导航栏与侧边栏配置 |
 | `docs/.vitepress/theme/` | 主题目录：布局、组件、数据加载器、样式与字体 |
 | `docs/index.md` | 首页 |
-| `docs/publications.md` | 论文与出版物 |
 | `docs/blog/` | 博客文章 |
-| `docs/news/` | 新闻动态时间线 |
+| `docs/notes/` | 学习笔记与知识库，自动生成侧边栏 |
 | `docs/projects/` | 项目展示 |
 | `docs/public/` | 静态资源：头像、图片、背景音乐等 |
 | `package.json` | 项目依赖、脚本与站点元信息 |

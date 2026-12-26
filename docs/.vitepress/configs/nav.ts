@@ -6,26 +6,21 @@ export const nav: DefaultTheme.Config['nav'] = [
     link: '/'
   },
   {
-    text: 'News',
-    link: '/news/'
-  },
-  {
     text: 'Blog',
     link: '/blog/'
   },
   {
-    text: 'Projects',
-    link: '/projects/'
+    text: 'Notes',
+    link: '/notes/'
   },
   {
-    text: 'Publications',
-    link: '/publications'
+    text: 'Projects',
+    link: '/projects/'
   }
 ]
 
 export const breadcrumbTitle: Record<string, string> = {
-  '/news': 'News', 
   '/blog': 'Blog',
-  '/projects': 'Projects',
-  '/publications': 'Publications'
+  '/notes': 'Notes',
+  '/projects': 'Projects'
 }

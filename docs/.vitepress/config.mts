@@ -19,12 +19,13 @@ import {nav, sidebar} from './configs'
 const base = '/afterglow-journal/'
 
 const emailIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h20v16H2V4zm2 2v.6l8 5 8-5V6H4zm0 2.9V18h16V8.9l-8 5-8-5z"/></svg>'
+const academicIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 8l11 5 9-4.09V16h2V8L12 3zM5 15.18V19c0 1.1 3.13 2 7 2s7-.9 7-2v-3.82l-7 3.18-7-3.18z"/></svg>'
 
 export default defineConfig({
   base,
   lang: 'zh-CN',
   title: "Dajie's Blog",
-  description: '记录研究生的学习、科研和生活。分享读书笔记、代码实践和日常思考。',
+  description: '记录代码实践和工具用法，整理技术笔记和项目复盘。',
   head: [
     ['link', {rel: 'icon', type: 'image/jpeg', href: `${base}avatar.jpg`}],
     ['meta', {name: 'theme-color', content: '#3c8cff'}]
@@ -40,6 +41,11 @@ export default defineConfig({
       label: '目录'
     },
     socialLinks: [
+      {
+        icon: {svg: academicIcon},
+        link: 'https://afterglow-dot.github.io',
+        ariaLabel: '我的学术主页'
+      },
       {
         icon: 'github',
         link: 'https://github.com/Afterglow-Dot'

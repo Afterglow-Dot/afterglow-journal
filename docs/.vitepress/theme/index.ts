@@ -7,7 +7,6 @@ import ArticleMetadata from './components/ArticleMetadata.vue'
 import BlogIndex from './components/BlogIndex.vue'
 import Confetti from './components/Confetti.vue'
 import FunctionPlot from './components/FunctionPlot.vue'
-import NewsList from './components/NewsList.vue'
 import PinYin from './components/PinYin.vue'
 import ProjectGrid from './components/ProjectGrid.vue'
 import {enhanceAppWithTabs} from 'vitepress-plugin-tabs/client'
@@ -30,7 +29,6 @@ export default {
     app.component('BlogIndex', BlogIndex)
     app.component('Confetti', Confetti)
     app.component('FunctionPlot', FunctionPlot)
-    app.component('NewsList', NewsList)
     app.component('PinYin', PinYin)
     app.component('ProjectGrid', ProjectGrid)
     app.component('Underline', Underline)
