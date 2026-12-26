@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Dajie's Blog
   text: 记录学习，也记录生活
-  tagline: 分享读书笔记、代码实践和日常思考。
+  tagline: 分享代码实践和工具用法。
   image:
     src: /avatar.jpg
     alt: Dajie
@@ -14,29 +14,23 @@ hero:
       link: /blog/
 
 features:
-  - icon: 📰
-    title: News
-    details: 记录学习、科研与生活中的重要节点，保留当下的观察和感受。
-    link: /news/
-    linkText: View News
-    
   - icon: 📝
     title: Blog Posts
-    details: 学习笔记、读书分享和生活随笔，按标签和分类整理，方便检索。
+    details: 代码实践、工具用法和项目复盘，按标签和分类整理，方便检索。
     link: /blog/
     linkText: Read Posts
+
+  - icon: 📚
+    title: Notes
+    details: 工具手册与学习笔记，按专题分区整理，持续补充。
+    link: /notes/
+    linkText: Read Notes
 
   - icon: 🧪
     title: Projects
     details: 科研项目和代码实践的整理，记录从想法到实现的过程。
     link: /projects/
     linkText: View Projects
-
-  - icon: 📄
-    title: Publications
-    details: 论文、专利和学术成果整理。
-    link: /publications
-    linkText: View Publications
 ---
 
 <Confetti />
