@@ -6,21 +6,26 @@
       <p>科研探索和代码实践的记录，持续整理中。</p>
     </header>
 
-    <div class="project-grid">
-      <article v-for="(project, index) in projects" :key="project.title" class="project-card">
+    <div v-if="projects.length" class="project-grid">
+      <article v-for="(project, index) in projects" :key="project.url" class="project-card">
         <div class="project-top">
           <span class="project-index">{{ String(index + 1).padStart(2, '0') }}</span>
           <span class="project-status" :class="project.statusType">{{ project.status }}</span>
         </div>
-        <h2>{{ project.title }}</h2>
+        <h2>
+          <a :href="withBase(project.url)">{{ project.title }}</a>
+        </h2>
         <p class="project-description">{{ project.description }}</p>
         <div class="project-footer">
           <div class="project-tags">
             <span v-for="tag in project.tags" :key="tag">{{ tag }}</span>
           </div>
-          <a v-if="project.link" :href="resolve(project.link)" class="project-link" :target="project.internal ? undefined : '_blank'" :rel="project.internal ? undefined : 'noopener noreferrer'">
-            {{ project.internal ? '查看站点 →' : '访问 →' }}
-          </a>
+          <div class="project-links">
+            <a v-if="project.repo" :href="project.repo" class="project-link" target="_blank" rel="noopener noreferrer">
+              源码 →
+            </a>
+            <a :href="withBase(project.url)" class="project-link">查看详情 →</a>
+          </div>
         </div>
       </article>
     </div>
@@ -31,37 +36,8 @@
 
 <script setup lang="ts">
 import {withBase} from 'vitepress'
-
-interface Project {
-  title: string
-  description: string
-  tags: string[]
-  status: string
-  statusType: 'active' | 'pending'
-  link?: string
-  internal?: boolean
-}
-
-const projects: Project[] = [
-  {
-    title: '个人博客 V2',
-    description: '基于 VitePress 搭建的个人站点，记录学习笔记、科研进展和生活随笔，支持文章检索、标签分类和音乐播放。',
-    tags: ['VitePress', 'Vue', 'TypeScript'],
-    status: '维护中',
-    statusType: 'active',
-    link: '/',
-    internal: true
-  },
-  {
-    title: '科研项目',
-    description: '研究生阶段的科研工作正在整理中，后续会补充论文阅读、实验记录和代码实践。',
-    tags: ['通信工程', '信号处理'],
-    status: '整理中',
-    statusType: 'pending'
-  }
-]
-
-const resolve = (link: string) => (link.startsWith('/') ? withBase(link) : link)
+// 项目列表由 docs/projects/ 下的 markdown 自动生成（见 data/projects.data.ts）
+import {data as projects} from '../data/projects.data'
 </script>
 
 <style scoped>
@@ -156,6 +132,15 @@ const resolve = (link: string) => (link.startsWith('/') ? withBase(link) : link)
   line-height: 1.4;
 }
 
+.project-card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card h2 a:hover {
+  color: var(--vp-c-brand-1);
+}
+
 .project-description {
   flex: 1;
   margin: 8px 0 0;
@@ -184,6 +169,12 @@ const resolve = (link: string) => (link.startsWith('/') ? withBase(link) : link)
   padding: 2px 7px;
   color: var(--vp-c-text-3);
   font-size: 11px;
+}
+
+.project-links {
+  display: flex;
+  flex: none;
+  gap: 12px;
 }
 
 .project-link {
