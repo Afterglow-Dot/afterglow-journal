@@ -3,10 +3,10 @@
 English | [简体中文](README.zh-CN.md)
 
 This is the source repository for my personal blog, built with [VitePress](https://vitepress.dev).  
-It documents my study, research and life as a graduate student, and also shares reading notes, coding practice and everyday reflections.
+It documents coding practice and tooling, and also collects study notes and project retrospectives.
 
 - 🌐 Website: <https://afterglow-dot.github.io/afterglow-journal/>
-- 📝 Focus: Graduate student in Communication Engineering, writing about study, research and life.
+- 📝 Focus: Graduate student in Communication Engineering, writing about technical practice and study notes.
 
 ---
 
@@ -19,9 +19,8 @@ It documents my study, research and life as a graduate student, and also shares 
 | `docs/.vitepress/configs/` | Navigation bar and sidebar definitions |
 | `docs/.vitepress/theme/` | Theme customization: layout, components, data loaders, styles, fonts |
 | `docs/index.md` | Home page |
-| `docs/publications.md` | Publications page |
 | `docs/blog/` | Blog posts |
-| `docs/news/` | News timeline entries |
+| `docs/notes/` | Study notes and knowledge base, auto-generated sidebars |
 | `docs/projects/` | Project showcase |
 | `docs/public/` | Static assets: avatar, images, background music, etc. |
 | `package.json` | Dependencies, scripts and site metadata |
