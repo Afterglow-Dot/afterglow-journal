@@ -3,8 +3,8 @@
     <header class="blog-hero">
       <p class="blog-kicker">DAJIE'S BLOG</p>
       <h1>Dajie's Blog</h1>
-      <p class="blog-subtitle">Coding, tools and site building</p>
-      <p class="blog-intro">分享代码实践、工具用法和项目复盘。</p>
+      <p class="blog-subtitle">Recording code and tool practices </p>
+      <p class="blog-intro">记录代码练习和工具实践。</p>
     </header>
 
     <div class="blog-toolbar">

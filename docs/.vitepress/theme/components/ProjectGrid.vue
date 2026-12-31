@@ -3,7 +3,7 @@
     <header class="project-hero">
       <p class="project-kicker">PROJECTS</p>
       <h1>Projects</h1>
-      <p>科研探索和代码实践的记录，持续整理中。</p>
+      <p>科研探索和项目实践的记录，持续整理中。</p>
     </header>
 
     <div v-if="projects.length" class="project-grid">
