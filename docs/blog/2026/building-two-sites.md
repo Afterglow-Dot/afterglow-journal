@@ -12,7 +12,7 @@ categories: [技术实践]
 
 ## 一、为什么拆成两个站
 
-最初只想做一个个人主页，选了 [al-folio](https://github.com/alshedivat/al-folio) 主题。它几乎提供了学术主页需要的一切：About、News、CV、Projects、Publications、Blog、Links，还内置论文 BibTeX 管理、标签与分类归档、站内搜索、RSS、暗色模式、数学公式和响应式图片。
+最初只想做一个个人主页，选了 [al-folio](https://github.com/alshedivat/al-folio) 主题。它几乎提供了学术主页需要的一切：About、News、CV、Projects、Publications、Blog，还内置论文 BibTeX 管理、标签与分类归档、站内搜索、RSS、暗色模式、数学公式和响应式图片。
 
 但用了一段时间发现，当我想放更多学习笔记和代码实践时，al-folio 就有点不合适了：
 
@@ -26,11 +26,7 @@ categories: [技术实践]
 
 ## 二、学术站：Jekyll + al-folio 的二次改造
 
-学术站保留了 al-folio 的页面结构：About、News、Projects、Publications、CV、Links、Blog。在主题基础上做了几处定制：
-
-1. **全站背景音乐**：在 `_config.yml` 里加了一段 `music` 配置，由 `_includes/header.liquid` 引入 `_includes/music.liquid` 标记，逻辑和样式分别放在 `assets/music/music.js` 和 `music.css`。以后换曲目只修改配置，不用修改模板。
-2. **Links 导航页**：`_pages/links.md` 配合 `assets/js/` 下的几个脚本，做了时钟、分组标签页、动态背景、磁吸按钮、打字机文字等小交互，作为常用工具和友链的统一入口。
-3. **首页加载动画**：新增 `_includes/loading-screen.liquid`，只在首页引入。
+学术站保留了 al-folio 的页面结构：About、News、Projects、Publications、CV、Blog。在主题基础上做了一处定制：**全站背景音乐**，在 `_config.yml` 里加了一段 `music` 配置，由 `_includes/header.liquid` 引入 `_includes/music.liquid` 标记，逻辑和样式分别放在 `assets/music/music.js` 和 `music.css`。以后换曲目只修改配置，不用修改模板。
 
 ## 三、技术博客：在 VitePress 上做一套博客主题
 
