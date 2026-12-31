@@ -1,4 +1,10 @@
+---
+date: '2026-12-26'
+---
+
 # 05 撤销与恢复
+
+<ArticleMetadata />
 
 [返回 Git 学习笔记首页](./index.md)
 

@@ -1,4 +1,10 @@
+---
+date: '2026-12-26'
+---
+
 # 08 Shell 脚本基础
+
+<ArticleMetadata />
 
 [返回 Linux 学习笔记首页](./index.md)
 

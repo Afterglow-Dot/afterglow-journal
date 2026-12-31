@@ -1,4 +1,10 @@
+---
+date: '2026-12-26'
+---
+
 # 07 压缩与打包
+
+<ArticleMetadata />
 
 [返回 Linux 学习笔记首页](./index.md)
 

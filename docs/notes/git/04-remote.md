@@ -1,4 +1,10 @@
+---
+date: '2026-12-26'
+---
+
 # 04 远程协作
+
+<ArticleMetadata />
 
 [返回 Git 学习笔记首页](./index.md)
 

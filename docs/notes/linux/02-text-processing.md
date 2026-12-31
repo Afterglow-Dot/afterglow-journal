@@ -1,4 +1,10 @@
+---
+date: '2026-12-26'
+---
+
 # 02 文本处理与管道
+
+<ArticleMetadata />
 
 [返回 Linux 学习笔记首页](./index.md)
 

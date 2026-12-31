@@ -1,4 +1,10 @@
+---
+date: '2026-12-26'
+---
+
 # 04 进程与系统资源
+
+<ArticleMetadata />
 
 [返回 Linux 学习笔记首页](./index.md)
 

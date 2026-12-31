@@ -1,4 +1,10 @@
+---
+date: '2026-12-26'
+---
+
 # 05 远程连接与 tmux
+
+<ArticleMetadata />
 
 [返回 Linux 学习笔记首页](./index.md)
 

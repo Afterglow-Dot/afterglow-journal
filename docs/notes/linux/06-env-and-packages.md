@@ -1,4 +1,10 @@
+---
+date: '2026-12-26'
+---
+
 # 06 环境变量与软件安装
+
+<ArticleMetadata />
 
 [返回 Linux 学习笔记首页](./index.md)
 
